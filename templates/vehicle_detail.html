@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% set title = "Vehicle • CarShelf" %}
+{% block content %}
+<div class="page-title">
+  <h2>
+    {% if vehicle.year %}{{ vehicle.year }} {% endif %}{{ vehicle.make }} {{ vehicle.model }}
+  </h2>
+  <p class="muted">
+    {% if vehicle.nickname %}Nickname: “{{ vehicle.nickname }}” • {% endif %}
+    Vehicle ID #{{ vehicle.id }}
+  </p>
+  <div class="row gap">
+    <a class="btn" href="{{ url_for('garage') }}">← Back to garage</a>
+    <a class="btn primary" href="{{ url_for('next_due_page', vehicle_id=vehicle.id) }}">View next due</a>
+  </div>
+</div>
+
+<div class="grid two">
+  <div class="card">
+    <h3>Add maintenance</h3>
+    <form method="post" action="{{ url_for('maintenance_add', vehicle_id=vehicle.id) }}" class="stack">
+      <label class="label">
+        Title
+        <input class="input" name="title" placeholder="Oil change" required />
+      </label>
+
+      <div class="row gap">
+        <label class="label grow">
+          Interval miles (optional)
+          <input class="input" name="interval_miles" placeholder="5000" />
+        </label>
+        <label class="label grow">
+          Last miles (optional)
+          <input class="input" name="last_miles" placeholder="42300" />
+        </label>
+      </div>
+
+      <div class="row gap">
+        <label class="label grow">
+          Interval days (optional)
+          <input class="input" name="interval_days" placeholder="180" />
+        </label>
+        <label class="label grow">
+          Last date (optional)
+          <input class="input" type="date" name="last_date" />
+        </label>
+      </div>
+
+      <label class="label">
+        Notes (optional)
+        <textarea class="input" name="notes" rows="3" placeholder="Used full synthetic..."></textarea>
+      </label>
+
+      <button class="btn primary" type="submit">Add maintenance item</button>
+      <p class="muted small">You can track by miles, days, or both.</p>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="row space-between align-center">
+      <h3>Maintenance log</h3>
+      <span class="pill">{{ computed_items|length }}</span>
+    </div>
+
+    {% if computed_items %}
+      <div class="list">
+        {% for item, info in computed_items %}
+          <div class="list-item no-link">
+            <div>
+              <div class="strong">{{ item.title }}</div>
+              <div class="muted small">
+                {% if item.interval_miles and item.last_miles %}
+                  Due @ {{ info.due_miles }} mi •
+                {% endif %}
+                {% if info.due_date %}
+                  Due {{ info.due_date.strftime("%b %d, %Y") }} •
+                {% endif %}
+                <span class="status {{ info.status }}">{{ info.status.replace("_"," ") }}</span>
+              </div>
+              {% if item.notes %}
+                <div class="muted small">{{ item.notes }}</div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No maintenance items yet—add one on the left.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

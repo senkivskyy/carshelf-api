@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set title = "CarShelf" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-card">
+    <h1>Keep your cars organized.</h1>
+    <p class="muted">
+      Browse the full NHTSA make/model catalog, save vehicles to your garage,
+      and track maintenance schedules with “next due” hints.
+    </p>
+    <div class="row gap">
+      <a class="btn primary" href="{{ url_for('browse') }}">Browse makes & models</a>
+      <a class="btn" href="{{ url_for('garage') }}">Go to My Garage</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Live catalog</h3>
+      <p class="muted">Pulls makes/models from NHTSA vPIC so your data stays current.</p>
+    </div>
+    <div class="card">
+      <h3>Your garage</h3>
+      <p class="muted">Save vehicles locally in SQLite—perfect for a portfolio demo.</p>
+    </div>
+    <div class="card">
+      <h3>Maintenance</h3>
+      <p class="muted">Log intervals by miles or days and see what’s coming up next.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

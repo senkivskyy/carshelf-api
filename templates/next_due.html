@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% set title = "Next due • CarShelf" %}
+{% block content %}
+<div class="page-title">
+  <h2>Next due</h2>
+  <p class="muted">
+    {% if vehicle.year %}{{ vehicle.year }} {% endif %}{{ vehicle.make }} {{ vehicle.model }}
+  </p>
+  <div class="row gap">
+    <a class="btn" href="{{ url_for('vehicle_detail', vehicle_id=vehicle.id) }}">← Back</a>
+  </div>
+</div>
+
+<div class="card">
+  {% if computed_sorted %}
+    <div class="list">
+      {% for item, info in computed_sorted %}
+        <div class="list-item no-link">
+          <div>
+            <div class="strong">{{ item.title }}</div>
+            <div class="muted small">
+              {% if info.due_miles %}Due @ {{ info.due_miles }} mi • {% endif %}
+              {% if info.due_date %}Due {{ info.due_date.strftime("%b %d, %Y") }} • {% endif %}
+              <span class="status {{ info.status }}">{{ info.status.replace("_"," ") }}</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No maintenance items yet. Add some on the vehicle page.</p>
+  {% endif %}
+</div>
+{% endblock %}

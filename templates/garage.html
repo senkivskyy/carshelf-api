@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% set title = "My Garage • CarShelf" %}
+{% block content %}
+<div class="page-title">
+  <h2>My Garage</h2>
+  <p class="muted">Add a vehicle (manual entry). Then log maintenance.</p>
+</div>
+
+<div class="grid two">
+  <div class="card">
+    <h3>Add a vehicle</h3>
+    <form method="post" action="{{ url_for('garage_add') }}" class="stack">
+      <div class="row gap">
+        <label class="label grow">
+          Make
+          <input class="input" name="make" placeholder="Toyota" required />
+        </label>
+        <label class="label grow">
+          Model
+          <input class="input" name="model" placeholder="Camry" required />
+        </label>
+      </div>
+      <div class="row gap">
+        <label class="label grow">
+          Year (optional)
+          <input class="input" name="year" placeholder="2018" />
+        </label>
+        <label class="label grow">
+          Nickname (optional)
+          <input class="input" name="nickname" placeholder="Daily driver" />
+        </label>
+      </div>
+      <button class="btn primary" type="submit">Add to garage</button>
+      <p class="muted small">
+        Tip: use <a href="{{ url_for('browse') }}">Browse</a> to find exact make/model naming.
+      </p>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="row space-between align-center">
+      <h3>Saved vehicles</h3>
+      <span class="pill">{{ vehicles|length }}</span>
+    </div>
+
+    {% if vehicles %}
+      <div class="list">
+        {% for v in vehicles %}
+          <a class="list-item" href="{{ url_for('vehicle_detail', vehicle_id=v.id) }}">
+            <div>
+              <div class="strong">
+                {% if v.year %}{{ v.year }} {% endif %}{{ v.make }} {{ v.model }}
+              </div>
+              <div class="muted small">
+                {% if v.nickname %}“{{ v.nickname }}” • {% endif %}ID #{{ v.id }}
+              </div>
+            </div>
+            <span class="arrow">→</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No vehicles yet. Add one on the left.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
